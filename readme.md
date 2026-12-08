@@ -83,7 +83,7 @@ CREATE DATABASE shuttle_bus_DB;
 Create a database user:
 
 ```sql
-CREATE USER 'shuttle'@'localhost' IDENTIFIED BY 'YOUR_DB_PASSWORD';
+CREATE USER 'shuttle'@'localhost' IDENTIFIED BY 'Shuttle@!12345';
 ```
 
 Grant permissions:
@@ -130,7 +130,7 @@ spring.jpa.properties.hibernate.format_sql=true
 Set your database password:
 
 ```bash
-export DB_PASSWORD='YOUR_DB_PASSWORD'
+export DB_PASSWORD='Shuttle@!12345'
 ```
 
 ## 5. Run Backend
@@ -198,7 +198,7 @@ npm run dev
 
 ```bash
 cd back-end
-export DB_PASSWORD='YOUR_DB_PASSWORD'
+export DB_PASSWORD='Shuttle@!12345'
 ./mvnw spring-boot:run
 ```
 
