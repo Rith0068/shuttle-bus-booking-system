@@ -7,20 +7,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
 
-import com.example.back_end.model.Buse;
-import com.example.back_end.service.BuseService;
+import com.example.back_end.model.Bus;
+import com.example.back_end.service.BusService;
 
 @RestController
 @RequestMapping("/api/buses")
-public class BuseController {
-    private final BuseService service;
+public class BusController {
+    private final BusService service;
 
-    public BuseController(BuseService service){
+    public BusController(BusService service){
         this.service = service;
     }
 
     @GetMapping
-    public List<Buse> getAllBuse(){
+    public List<Bus> getAllBuse(){
         return service.getAllBuse();
     }
 }
