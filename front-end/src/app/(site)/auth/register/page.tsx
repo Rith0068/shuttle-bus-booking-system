@@ -141,7 +141,7 @@ export default function RegisterPage() {
 
           <p className="mt-3 text-center text-sm text-gray-500 sm:text-base">
             Already have an account?{" "}
-            <Link className="font-bold text-green-700" href="/login">
+            <Link className="font-bold text-green-700" href="/auth/login">
               Log in
             </Link>
           </p>
