@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="busses")
+@Table(name="buss")
 public class Bus {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
