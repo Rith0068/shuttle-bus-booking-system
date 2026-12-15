@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { SVGProps } from "react";
 
-function EyeIcon({ className }) {
+function EyeIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
@@ -20,7 +21,7 @@ function EyeIcon({ className }) {
   );
 }
 
-function ArrowIcon({ className }) {
+function ArrowIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
@@ -39,7 +40,7 @@ function ArrowIcon({ className }) {
   );
 }
 
-function ShieldIcon({ className }) {
+function ShieldIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
