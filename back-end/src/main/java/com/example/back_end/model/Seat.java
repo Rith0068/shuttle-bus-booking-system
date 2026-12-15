@@ -20,7 +20,7 @@ public class Seat {
 
     @ManyToOne
     @JoinColumn(name="bus_id", nullable=false)
-    private Buse bus_id;
+    private Bus bus_id;
 
     @Column(name="seat_number", nullable=false, length=10)
     private String seat_number;
@@ -55,7 +55,7 @@ public class Seat {
         return id;
     }
 
-    public Buse getBus(){
+    public Bus getBus(){
         return bus_id;
     }
 
@@ -79,7 +79,7 @@ public class Seat {
         return seat_column;
     }
 
-    public void setBus(Buse bus_id) {
+    public void setBus(Bus bus_id) {
         this.bus_id = bus_id;
     }
 
