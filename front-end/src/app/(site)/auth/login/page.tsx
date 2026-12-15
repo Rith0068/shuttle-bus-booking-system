@@ -112,7 +112,7 @@ export default function LoginPage() {
 
           <p className="mt-3 text-center text-sm text-gray-500 sm:text-base">
             New to SwiftRide?{" "}
-            <Link className="font-bold text-green-700" href="/signup">
+            <Link className="font-bold text-green-700" href="/auth/register">
               Sign up
             </Link>
           </p>
