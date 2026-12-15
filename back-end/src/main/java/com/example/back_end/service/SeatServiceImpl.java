@@ -1,10 +1,11 @@
 package com.example.back_end.service;
 
-import com.example.back_end.model.Seat;
-import com.example.back_end.repository.SeatRepository;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import com.example.back_end.model.Seat;
+import com.example.back_end.repository.SeatRepository;
 
 @Service
 public class SeatServiceImpl implements SeatService{
