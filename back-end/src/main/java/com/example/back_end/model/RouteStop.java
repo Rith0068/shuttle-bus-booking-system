@@ -1,4 +1,4 @@
-package com.example.back_end.entity;
+package com.example.back_end.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
