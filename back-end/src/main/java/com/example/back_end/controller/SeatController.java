@@ -11,7 +11,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
-@RequestMapping("/api/Seats")
+@RequestMapping("/api/seats")
 public class SeatController {
     private final SeatService service;
 
