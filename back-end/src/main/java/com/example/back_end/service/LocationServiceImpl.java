@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.back_end.entity.Location;
+import com.example.back_end.model.Location;
 import com.example.back_end.repository.LocationRepository;
 
 @Service

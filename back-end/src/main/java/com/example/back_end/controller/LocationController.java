@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.back_end.entity.Location;
+import com.example.back_end.model.Location;
 import com.example.back_end.service.LocationService;
 
 @RestController 
