@@ -11,7 +11,7 @@ import {
   parseTripQuery,
   searchTrips,
   todayISO,
-} from "@/lib/trips";
+} from "@/lib/trip-api";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
