@@ -1,3 +1,5 @@
+import ManageOperations from "@/components/admin/manage-operations";
+
 export default function AdminSchedulesPage() {
-  return null;
+  return <ManageOperations entity="trips" />;
 }

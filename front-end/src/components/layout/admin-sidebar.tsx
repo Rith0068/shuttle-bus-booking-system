@@ -69,7 +69,7 @@ export default function AdminSidebar({ pathname, open, onClose }: AdminSidebarPr
       <div className="mt-auto grid gap-3 border-t border-[#dbe6da] p-3">
         <span className="flex items-center gap-1 rounded-full bg-[#e1f2e1] px-2 py-1 text-[11px] font-semibold text-[#286439]">
           <svg aria-hidden="true" className="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
-          Admin Demo
+          Administrator
         </span>
         <Link href="/" onClick={onClose} className="text-[13px] font-bold text-[#348044] hover:text-[#17492b]">Customer website <span aria-hidden="true">↗</span></Link>
       </div>

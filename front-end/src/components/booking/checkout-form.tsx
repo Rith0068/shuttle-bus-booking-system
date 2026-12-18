@@ -101,7 +101,7 @@ export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
               />
             </label>
           </div>
-          <p className="mt-4 text-sm text-gray-500">Demo only: no real payment is taken and no real ticket is sold.</p>
+          <p className="mt-4 text-sm text-gray-500">Payment processing is not connected yet. No payment will be taken here.</p>
         </section>
       </div>
 

@@ -149,8 +149,7 @@ export default function RegisterPage() {
           <div className="mt-3 flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 p-3 sm:items-center sm:gap-4 sm:p-4">
             <ShieldIcon className="mt-0.5 shrink-0 text-green-700 sm:mt-0" />
             <p className="text-xs text-gray-600 sm:text-sm">
-              Demo sign up: use any valid details and a 6+ character password.
-              No personal data is saved.
+              Enter your details to create a SwiftRide account.
             </p>
           </div>
         </div>
