@@ -1,112 +1,21 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { locations, locationName, saveAdminData, useAdminData, type Bus, type Route } from "@/lib/admin-store";
 
-type Status = "ACTIVE" | "INACTIVE" | "MAINTENANCE";
-type Bus = { id: string; name: string; plate: string; capacity: number; status: Status };
-type Route = { id: string; from: string; to: string; duration: number; distance: number; status: "ACTIVE" | "INACTIVE" };
-type Fleet = { buses: Bus[]; routes: Route[] };
 type Entity = "buses" | "routes";
-
-const STORAGE_KEY = "swiftride-admin-fleet-v1";
-const CHANGE_EVENT = "swiftride-admin-fleet-change";
-let cachedRaw: string | null | undefined;
-let cachedFleet: Fleet | null = null;
-const locations = [
-  { id: "pp", name: "Phnom Penh" },
-  { id: "sr", name: "Siem Reap" },
-  { id: "sh", name: "Sihanoukville" },
-  { id: "kp", name: "Kampot" },
-  { id: "bb", name: "Battambang" },
-];
-
-const initialRoutes: Route[] = [
-  { id: "r1", from: "pp", to: "sr", duration: 330, distance: 314, status: "ACTIVE" },
-  { id: "r2", from: "sr", to: "pp", duration: 330, distance: 314, status: "ACTIVE" },
-  { id: "r3", from: "pp", to: "sh", duration: 180, distance: 230, status: "ACTIVE" },
-  { id: "r4", from: "pp", to: "kp", duration: 180, distance: 150, status: "ACTIVE" },
-  { id: "r5", from: "pp", to: "bb", duration: 300, distance: 291, status: "ACTIVE" },
-  { id: "r6", from: "sh", to: "pp", duration: 180, distance: 230, status: "ACTIVE" },
-  { id: "r7", from: "kp", to: "pp", duration: 180, distance: 150, status: "ACTIVE" },
-  { id: "r8", from: "bb", to: "pp", duration: 300, distance: 291, status: "ACTIVE" },
-];
-
-function initialFleet(): Fleet {
-  const services = [
-    { name: "SwiftRide Express", capacity: 32 },
-    { name: "SwiftRide Comfort", capacity: 24 },
-    { name: "SwiftRide Premium", capacity: 28 },
-  ];
-  return {
-    routes: initialRoutes,
-    buses: initialRoutes.flatMap((_, routeIndex) =>
-      services.map((service, serviceIndex) => {
-        const number = routeIndex * 3 + serviceIndex + 1;
-        return { id: `b${number}`, ...service, plate: `2A-${1000 + number - 1}`, status: "ACTIVE" as const };
-      }),
-    ),
-  };
-}
-
-function readFleet(value: string | null): Fleet {
-  try {
-    if (value) {
-      const parsed: unknown = JSON.parse(value);
-      if (parsed && typeof parsed === "object" && "buses" in parsed && "routes" in parsed &&
-        Array.isArray(parsed.buses) && Array.isArray(parsed.routes)) return parsed as Fleet;
-    }
-  } catch {
-    // Invalid or unavailable browser storage falls back to the demo fleet.
-  }
-  return initialFleet();
-}
-
-function getFleetSnapshot(): Fleet {
-  let value: string | null;
-  try { value = window.localStorage.getItem(STORAGE_KEY); }
-  catch { value = null; }
-  if (value !== cachedRaw || !cachedFleet) {
-    cachedRaw = value;
-    cachedFleet = readFleet(value);
-  }
-  return cachedFleet;
-}
-
-function subscribeFleet(callback: () => void): () => void {
-  window.addEventListener(CHANGE_EVENT, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(CHANGE_EVENT, callback);
-    window.removeEventListener("storage", callback);
-  };
-}
-
-function writeFleet(next: Fleet): boolean {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    cachedRaw = undefined;
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function locationName(id: string): string {
-  return locations.find((location) => location.id === id)?.name ?? id;
-}
 
 const inputClass = "mt-1 w-full rounded-lg border border-[#dbe6da] bg-white px-3 py-2.5 text-sm text-[#172d21] outline-none focus:border-[#348044]";
 
 export default function ManageFleet({ entity }: { entity: Entity }) {
-  const fleet = useSyncExternalStore(subscribeFleet, getFleetSnapshot, () => null);
+  const fleet = useAdminData();
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Bus | Route | null>(null);
   const [message, setMessage] = useState("");
 
-  function update(next: Fleet): boolean {
-    if (writeFleet(next)) return true;
+  function update(next: NonNullable<typeof fleet>): boolean {
+    if (saveAdminData(next)) return true;
     setMessage("Changes could not be saved in this browser.");
     return false;
   }
@@ -157,7 +66,15 @@ export default function ManageFleet({ entity }: { entity: Entity }) {
   }
 
   function remove(record: Bus | Route) {
-    if (!fleet || !window.confirm(`Delete this ${singular}?`)) return;
+    if (!fleet) return;
+    const inUse = isBus
+      ? fleet.trips.some((trip) => trip.busId === record.id) || fleet.seats.some((seat) => seat.busId === record.id)
+      : fleet.trips.some((trip) => trip.routeId === record.id);
+    if (inUse) {
+      setMessage("This record is used by trips or seats and cannot be deleted.");
+      return;
+    }
+    if (!window.confirm(`Delete this ${singular}?`)) return;
     const saved = update(isBus
       ? { ...fleet, buses: fleet.buses.filter((item) => item.id !== record.id) }
       : { ...fleet, routes: fleet.routes.filter((item) => item.id !== record.id) });

@@ -11,7 +11,7 @@ export default function TicketPage() {
         <BookingSteps current={3} steps={["Trip details", "Payment", "Your ticket"]} />
 
         <p role="status" className="mb-5 rounded-xl bg-green-50 px-4 py-3 font-semibold text-green-800">
-          Payment successful. Your ticket is ready.
+          Ticket preview. This booking has not been confirmed by the service.
         </p>
 
         <Ticket booking={sampleBooking} />

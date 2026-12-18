@@ -13,9 +13,9 @@ export default function AdminLocationsPage() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#348044]">Network</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Locations</h1>
-          <p className="mt-2 text-sm text-[#617367]">Cities served by the SwiftRide sample network.</p>
+          <p className="mt-2 text-sm text-[#617367]">Cities currently listed in SwiftRide.</p>
         </div>
-        <span className="rounded-full border border-[#cce5cf] bg-[#e6f2e5] px-3 py-1.5 text-xs font-bold text-[#286439]">Sample data</span>
+        <span className="rounded-full border border-[#cce5cf] bg-[#e6f2e5] px-3 py-1.5 text-xs font-bold text-[#286439]">Current directory</span>
       </div>
 
       <section aria-label="Location summary" className="grid gap-4 sm:grid-cols-2">
@@ -27,14 +27,14 @@ export default function AdminLocationsPage() {
         <div className="rounded-2xl border border-[#dbe6da] bg-white p-5 shadow-sm">
           <p className="text-sm font-semibold text-[#617367]">Active locations</p>
           <p className="mt-2 text-3xl font-extrabold">{locations.length}</p>
-          <p className="mt-1 text-xs text-[#617367]">Available in this preview</p>
+          <p className="mt-1 text-xs text-[#617367]">Listed locations</p>
         </div>
       </section>
 
       <section className="overflow-hidden rounded-2xl border border-[#dbe6da] bg-white shadow-sm">
         <div className="border-b border-[#e7eee6] px-5 py-5 sm:px-6">
           <h2 className="text-lg font-bold">All locations</h2>
-          <p className="mt-1 text-sm text-[#617367]">A static directory ready for your data integration</p>
+          <p className="mt-1 text-sm text-[#617367]">Locations shown on this site</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[570px] text-left text-sm">

@@ -95,7 +95,7 @@ export function Ticket({ booking }: { booking: Booking }) {
 
         <div className="mt-6 flex flex-col items-start gap-2">
           <Barcode code={booking.code} />
-          <p className="text-xs text-gray-500">Show this ticket to the driver when boarding. Demo ticket, not valid for travel.</p>
+          <p className="text-xs text-gray-500">This ticket is stored in this browser and has not been verified by the service.</p>
         </div>
       </div>
     </article>

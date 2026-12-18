@@ -16,7 +16,7 @@ export const sampleTrip: Trip = {
 };
 
 export const sampleBooking: Booking = {
-  code: "SR-DEMO1234",
+  code: "SR-PREVIEW",
   createdAt: "2026-12-18T00:00:00.000Z",
   tripId: sampleTrip.id,
   name: sampleTrip.name,
@@ -27,7 +27,7 @@ export const sampleBooking: Booking = {
   departMin: sampleTrip.departMin,
   durationMin: sampleTrip.durationMin,
   price: sampleTrip.price,
-  passengers: [{ seat: "1A", name: "Demo Passenger" }],
-  contact: { phone: "+855 12 345 678", email: "demo@example.com" },
+  passengers: [{ seat: "1A", name: "Preview Passenger" }],
+  contact: { phone: "+855 12 345 678", email: "preview@example.com" },
   total: sampleTrip.price,
 };
