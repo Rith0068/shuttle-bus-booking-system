@@ -3,7 +3,6 @@ package com.example.back_end.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import com.example.back_end.entity.Route;
 
 @Entity
 @Table(name = "trips")
