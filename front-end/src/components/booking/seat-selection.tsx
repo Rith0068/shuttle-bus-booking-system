@@ -130,10 +130,10 @@ export default function SeatSelection({ trip, takenOnServer }: Props) {
           Continue
         </button>
         <Link
-          href={`/customer/trips?from=${trip.from}&to=${trip.to}&date=${trip.date}`}
+          href={`/customer/trips/${trip.id}`}
           className="mt-3 block text-center text-sm font-semibold text-green-700 hover:underline"
         >
-          Back to results
+          Back to trip details
         </Link>
       </aside>
     </div>

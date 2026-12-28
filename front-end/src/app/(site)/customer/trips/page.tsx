@@ -4,14 +4,8 @@ import TripFilters from "@/components/trips/trip-filters";
 import TripSearchForm from "@/components/trips/trip-search-form";
 import TripSort from "@/components/trips/trip-sort";
 import { ArrowIcon } from "@/components/trips/icons";
-import {
-  applyFilters,
-  formatLongDate,
-  locationName,
-  parseTripQuery,
-  searchTrips,
-  todayISO,
-} from "@/lib/trip-api";
+import { searchTrips } from "@/lib/trip-api";
+import { applyFilters, formatLongDate, locationName, parseTripQuery, todayISO } from "@/lib/trips";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
