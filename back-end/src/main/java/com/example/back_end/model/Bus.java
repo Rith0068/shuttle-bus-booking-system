@@ -68,7 +68,7 @@ public class Bus {
         return bus_type;
     }
 
-    public String getPlate_number(){
+    public String getPlateNumber(){
         return plate_number;
     }
 
@@ -92,7 +92,7 @@ public class Bus {
         this.bus_type = bus_type;
     }
 
-    public void setPlate_number(String plate_number){
+    public void setPlateNumber(String plate_number){
         this.plate_number = plate_number;
     }
 }
