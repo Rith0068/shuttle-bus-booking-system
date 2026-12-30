@@ -196,3 +196,10 @@ export function formatDuration(min: number): string {
 export function formatPrice(price: number): string {
   return `$${price.toFixed(2)}`;
 }
+
+export function getPopularRoutes() {
+  return Object.entries(routes).map(([key, cfg]) => {
+    const [from, to] = key.split("-");
+    return { from, to, durationMin: cfg.durationMin, basePrice: cfg.basePrice };
+  });
+}
