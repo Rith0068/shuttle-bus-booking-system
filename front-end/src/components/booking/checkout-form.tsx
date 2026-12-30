@@ -2,16 +2,21 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { getBookings, makeBookingCode, saveBooking, seatsBookedFor } from "@/lib/bookings";
+import { getBookings, makeBookingCode, savePendingBooking, seatsBookedFor } from "@/lib/bookings";
 import { formatPrice, type Trip } from "@/lib/trips";
 import TripSummary from "./trip-summary";
 
-type Props = { trip: Trip; seats: string[]; takenOnServer: string[] };
+type Props = {
+  trip: Trip;
+  seats: string[];
+  takenOnServer: string[];
+  seatIds: Record<string, number>;
+};
 
 const inputClass =
   "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-green-950 outline-none focus:border-green-600";
 
-export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
+export default function CheckoutForm({ trip, seats, takenOnServer, seatIds }: Props) {
   const router = useRouter();
   const [names, setNames] = useState<string[]>(seats.map(() => ""));
   const [phone, setPhone] = useState("");
@@ -29,10 +34,14 @@ export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
     const clash = seats.filter((s) => unavailable.has(s));
     if (clash.length) return setError(`Seat ${clash.join(", ")} was just taken. Please go back and choose another seat.`);
 
+    if (seats.some((seat) => seatIds[seat] == null)) {
+      return setError("We couldn't find one of those seats on the server. Please go back and choose again.");
+    }
+
     setError("");
     setSaving(true);
     const code = makeBookingCode();
-    saveBooking({
+    savePendingBooking({
       code,
       createdAt: new Date().toISOString(),
       tripId: trip.id,
@@ -44,11 +53,11 @@ export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
       departMin: trip.departMin,
       durationMin: trip.durationMin,
       price: trip.price,
-      passengers: seats.map((seat, i) => ({ seat, name: names[i].trim() })),
+      passengers: seats.map((seat, i) => ({ seat, name: names[i].trim(), seatId: seatIds[seat] })),
       contact: { phone: phone.trim(), email: email.trim() },
       total: trip.price * seats.length,
     });
-    router.push(`/customer/bookings/${code}?confirmed=1`);
+    router.push(`/customer/payment?code=${encodeURIComponent(code)}`);
   }
 
   return (
@@ -101,7 +110,7 @@ export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
               />
             </label>
           </div>
-          <p className="mt-4 text-sm text-gray-500">Payment processing is not connected yet. No payment will be taken here.</p>
+          <p className="mt-4 text-sm text-gray-500">You will review and pay on the next step. No payment is taken yet.</p>
         </section>
       </div>
 
@@ -127,7 +136,7 @@ export default function CheckoutForm({ trip, seats, takenOnServer }: Props) {
           disabled={saving}
           className="mt-5 w-full rounded-xl bg-green-700 px-6 py-3.5 font-semibold text-white hover:bg-green-800 disabled:opacity-70"
         >
-          {saving ? "Booking…" : "Confirm booking"}
+          {saving ? "Continuing…" : "Continue to payment"}
         </button>
       </aside>
     </form>

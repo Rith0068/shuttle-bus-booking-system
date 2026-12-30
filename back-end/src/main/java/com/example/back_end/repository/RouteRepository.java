@@ -1,9 +1,11 @@
 package com.example.back_end.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.example.back_end.model.Route;
 
-public interface RouteRepository extends JpaRepository <Route, Long> {
-    
+@Repository
+public interface RouteRepository extends JpaRepository<Route, Long> {
+
 }
