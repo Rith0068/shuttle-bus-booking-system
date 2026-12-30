@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { SVGProps } from "react";
 
-function EyeIcon({ className }) {
+function EyeIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
@@ -20,7 +21,7 @@ function EyeIcon({ className }) {
   );
 }
 
-function ArrowIcon({ className }) {
+function ArrowIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
@@ -39,7 +40,7 @@ function ArrowIcon({ className }) {
   );
 }
 
-function ShieldIcon({ className }) {
+function ShieldIcon({ className }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       className={className}
@@ -140,7 +141,7 @@ export default function RegisterPage() {
 
           <p className="mt-3 text-center text-sm text-gray-500 sm:text-base">
             Already have an account?{" "}
-            <Link className="font-bold text-green-700" href="/login">
+            <Link className="font-bold text-green-700" href="/auth/login">
               Log in
             </Link>
           </p>
@@ -148,8 +149,7 @@ export default function RegisterPage() {
           <div className="mt-3 flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 p-3 sm:items-center sm:gap-4 sm:p-4">
             <ShieldIcon className="mt-0.5 shrink-0 text-green-700 sm:mt-0" />
             <p className="text-xs text-gray-600 sm:text-sm">
-              Demo sign up: use any valid details and a 6+ character password.
-              No personal data is saved.
+              Enter your details to create a SwiftRide account.
             </p>
           </div>
         </div>

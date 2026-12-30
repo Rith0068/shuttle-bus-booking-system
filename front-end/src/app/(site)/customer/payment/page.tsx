@@ -69,7 +69,7 @@ export default function PaymentPage() {
                   <input type="text" inputMode="numeric" placeholder="123" className={inputClass} />
                 </label>
               </div>
-              <p className="mt-4 text-sm text-gray-500">Demo only: no real payment is taken and no real ticket is sold.</p>
+              <p className="mt-4 text-sm text-gray-500">Payment processing is not connected yet. Do not enter real card details.</p>
             </section>
           </div>
 
@@ -93,7 +93,7 @@ export default function PaymentPage() {
               href="/customer/ticket"
               className="mt-5 block rounded-xl bg-green-700 px-6 py-3.5 text-center font-semibold text-white hover:bg-green-800"
             >
-              Pay {formatPrice(fare + fee)}
+              Preview ticket
             </Link>
           </aside>
         </div>

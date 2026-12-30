@@ -1,83 +1,78 @@
+"use client";
+
 import { useSyncExternalStore } from "react";
-
-/* Bookings are kept in the browser (localStorage) until the Spring Boot API
-   is ready. Swap these functions for API calls later. */
-
-export type Passenger = { seat: string; name: string };
 
 export type Booking = {
   code: string;
   createdAt: string;
   tripId: string;
-  name: string; // bus service name
+  name: string;
   type: string;
   from: string;
   to: string;
   date: string;
   departMin: number;
   durationMin: number;
-  price: number; // per person
-  passengers: Passenger[];
+  price: number;
+  passengers: { seat: string; name: string }[];
   contact: { phone: string; email: string };
   total: number;
 };
 
-const KEY = "swiftride.bookings";
-const EMPTY: Booking[] = [];
-const listeners = new Set<() => void>();
-let cachedRaw: string | null | undefined;
-let cachedValue: Booking[] = EMPTY;
+const STORAGE_KEY = "swiftride-bookings";
+const CHANGE_EVENT = "swiftride-bookings-change";
+const EMPTY_BOOKINGS: Booking[] = [];
+let cachedValue: string | null = null;
+let cachedBookings: Booking[] = EMPTY_BOOKINGS;
 
-function read(): Booking[] {
-  const raw = window.localStorage.getItem(KEY);
-  if (raw === cachedRaw) return cachedValue;
-  cachedRaw = raw;
+export function getBookings(): Booking[] {
+  if (typeof window === "undefined") return EMPTY_BOOKINGS;
+
+  const value = window.localStorage.getItem(STORAGE_KEY);
+  if (value === cachedValue) return cachedBookings;
+
+  cachedValue = value;
   try {
-    cachedValue = raw ? (JSON.parse(raw) as Booking[]) : EMPTY;
+    const parsed: unknown = value ? JSON.parse(value) : [];
+    cachedBookings = Array.isArray(parsed) ? (parsed as Booking[]) : EMPTY_BOOKINGS;
   } catch {
-    cachedValue = EMPTY;
+    cachedBookings = EMPTY_BOOKINGS;
   }
-  return cachedValue;
+  return cachedBookings;
 }
 
-function write(bookings: Booking[]) {
-  window.localStorage.setItem(KEY, JSON.stringify(bookings));
-  listeners.forEach((l) => l());
-}
-
-function subscribe(callback: () => void) {
-  listeners.add(callback);
+function subscribe(callback: () => void): () => void {
+  window.addEventListener(CHANGE_EVENT, callback);
   window.addEventListener("storage", callback);
   return () => {
-    listeners.delete(callback);
+    window.removeEventListener(CHANGE_EVENT, callback);
     window.removeEventListener("storage", callback);
   };
 }
 
-/** null while the page is still loading on the client. */
 export function useBookings(): Booking[] | null {
-  return useSyncExternalStore<Booking[] | null>(subscribe, read, () => null);
+  return useSyncExternalStore(subscribe, getBookings, () => null);
 }
 
-export function getBookings(): Booking[] {
-  return read();
+function writeBookings(bookings: Booking[]): void {
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+export function saveBooking(booking: Booking): void {
+  writeBookings([booking, ...getBookings()]);
+}
+
+export function cancelBooking(code: string): void {
+  writeBookings(getBookings().filter((booking) => booking.code !== code));
 }
 
 export function seatsBookedFor(tripId: string, bookings: Booking[] | null): string[] {
-  return (bookings ?? []).filter((b) => b.tripId === tripId).flatMap((b) => b.passengers.map((p) => p.seat));
-}
-
-export function saveBooking(booking: Booking) {
-  write([booking, ...read()]);
-}
-
-export function cancelBooking(code: string) {
-  write(read().filter((b) => b.code !== code));
+  return (bookings ?? EMPTY_BOOKINGS)
+    .filter((booking) => booking.tripId === tripId)
+    .flatMap((booking) => booking.passengers.map((passenger) => passenger.seat));
 }
 
 export function makeBookingCode(): string {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = new Uint8Array(6);
-  crypto.getRandomValues(bytes);
-  return `SR-${Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("")}`;
+  return `SR-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 }

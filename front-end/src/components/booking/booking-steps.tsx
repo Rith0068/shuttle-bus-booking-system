@@ -1,6 +1,6 @@
-const steps = ["Choose seats", "Passenger details", "Your ticket"];
+const defaultSteps = ["Choose seats", "Passenger details", "Your ticket"];
 
-export default function BookingSteps({ current }: { current: 1 | 2 | 3 }) {
+export default function BookingSteps({ current, steps = defaultSteps }: { current: 1 | 2 | 3; steps?: readonly string[] }) {
   return (
     <ol className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold">
       {steps.map((label, i) => {

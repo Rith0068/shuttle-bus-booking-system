@@ -34,14 +34,13 @@ export default function SiteFooter() {
           <Link href="/customer/profile" className="mt-2 text-[13px] text-[#b9d0bf] hover:text-white">My account</Link>
           <span className="mt-2 flex items-center gap-1.5 text-[13px] text-[#b9d0bf]">
             <svg aria-hidden="true" className="h-[15px] w-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5ZM21 13h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z" /></svg>
-            Customer care (demo)
+            Customer care
           </span>
         </section>
 
         <section className="flex flex-col items-start">
           <h2 className="mb-3 text-[16px] font-bold">SwiftRide team</h2>
-          <Link href="/admin" className="mt-2 inline-flex items-center gap-1 text-[13px] text-[#b9d0bf] hover:text-white">Admin demo <span aria-hidden="true">↗</span></Link>
-          <p className="mt-2 text-[13px] text-[#b9d0bf]">School project · No real ticket sales.</p>
+          <Link href="/admin" className="mt-2 inline-flex items-center gap-1 text-[13px] text-[#b9d0bf] hover:text-white">Admin dashboard <span aria-hidden="true">↗</span></Link>
         </section>
       </div>
 
