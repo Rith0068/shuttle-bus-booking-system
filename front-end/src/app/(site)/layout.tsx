@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import SiteFooter from "@/components/layout/site-footer";
 import SiteHeader from "@/components/layout/site-header";
+import { Suspense } from "react";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (

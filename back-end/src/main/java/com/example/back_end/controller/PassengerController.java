@@ -11,7 +11,7 @@ import com.example.back_end.service.PassengerService;
 
 @RestController
 @RequestMapping("/api/passengers")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:3000")
 public class PassengerController {
 
     private final PassengerService passengerService;
