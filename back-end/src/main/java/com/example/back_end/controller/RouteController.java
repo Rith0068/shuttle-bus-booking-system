@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,38 +18,34 @@ import com.example.back_end.service.RouteService;
 
 @RestController
 @RequestMapping("/api/routes")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:3000")
 public class RouteController {
-    private final RouteService service;
+    private final RouteService routeService;
 
-    public RouteController(RouteService service) {
-        this.service = service;
+    public RouteController(RouteService routeService) {
+        this.routeService = routeService;
     }
 
     @GetMapping
-    public ResponseEntity<List<Route>> getAllRoutes() {
-        return ResponseEntity.ok(service.getAllRoutes());
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Route> getRouteById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getRouteById(id));
+    public ResponseEntity<List<Route>> getAllRoute() {
+        return ResponseEntity.ok(routeService.getAllRoute());
     }
 
     @PostMapping
     public ResponseEntity<Route> createRoute(@RequestBody Route route) {
-        Route newRoute = service.createRoute(route);
+        Route newRoute = routeService.createRoute(route);
         return new ResponseEntity<>(newRoute, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Route> updateRoute(@PathVariable Long id, @RequestBody Route route) {
-        return ResponseEntity.ok(service.updateRoute(id, route));
+        Route updaterRoute = routeService.updateRoute(id, route);
+        return ResponseEntity.ok(updaterRoute);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteRoute(@PathVariable Long id) {
-        service.deleteRoute(id);
-        return ResponseEntity.ok("Route deleted successfully");
+        routeService.deleteRoute(id);
+        return ResponseEntity.ok("Route deleted succesfully"); 
     }
 }

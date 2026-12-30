@@ -93,62 +93,8 @@ export type Trip = {
   price: number;
   capacity: number;
   seatsLeft: number;
+  busId?: number;
 };
-
-/* Sample data. Replace searchTrips() with a fetch to the Spring Boot API
-   (see apiUrl() in lib/api.ts) once the back end exposes a trips endpoint. */
-const routes: Record<string, { durationMin: number; basePrice: number }> = {
-  "pp-sr": { durationMin: 330, basePrice: 12 },
-  "pp-sv": { durationMin: 240, basePrice: 9 },
-  "pp-kp": { durationMin: 180, basePrice: 7 },
-  "bb-pp": { durationMin: 330, basePrice: 11 },
-  "bb-sr": { durationMin: 210, basePrice: 8 },
-  "kp-sv": { durationMin: 90, basePrice: 5 },
-};
-
-const services = [
-  { key: "express", name: "SwiftRide Express", type: "Air-conditioned coach", departMin: 7 * 60, capacity: 32, factor: 1, extraMin: 0 },
-  { key: "comfort", name: "SwiftRide Comfort", type: "Reclining seats coach", departMin: 9 * 60, capacity: 24, factor: 1.25, extraMin: 0 },
-  { key: "economy", name: "SwiftRide Economy", type: "Standard coach", departMin: 13 * 60, capacity: 18, factor: 0.85, extraMin: 15 },
-  { key: "night", name: "SwiftRide Night", type: "Sleeper coach", departMin: 21 * 60, capacity: 20, factor: 1.4, extraMin: 0 },
-];
-
-function hash(text: string): number {
-  let h = 0;
-  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-}
-
-export async function searchTrips(from: string, to: string, date: string): Promise<Trip[]> {
-  if (from === to || date < (await todayISO())) return [];
-  const route = routes[[from, to].sort().join("-")];
-  if (!route) return [];
-
-  return services.map((s) => {
-    const id = `${from}-${to}-${date}-${s.key}`;
-    const h = hash(id);
-    return {
-      id,
-      name: s.name,
-      type: s.type,
-      from,
-      to,
-      date,
-      departMin: s.departMin,
-      durationMin: route.durationMin + s.extraMin,
-      price: Math.round(route.basePrice * s.factor * 2) / 2,
-      capacity: s.capacity,
-      seatsLeft: h % 100 < 8 ? 0 : 1 + (h % s.capacity),
-    };
-  });
-}
-
-export async function getTrip(id: string): Promise<Trip | null> {
-  const m = /^([a-z]{2})-([a-z]{2})-(\d{4}-\d{2}-\d{2})-([a-z]+)$/.exec(id);
-  if (!m) return null;
-  const trips = await searchTrips(m[1], m[2], m[3]);
-  return trips.find((t) => t.id === id) ?? null;
-}
 
 /* ---------- seats ---------- */
 export const MAX_SEATS = 5;
@@ -156,16 +102,6 @@ export const MAX_SEATS = 5;
 /** 4 seats per row (A B | C D); the last row may be partial. */
 export function seatLabels(capacity: number): string[] {
   return Array.from({ length: capacity }, (_, i) => `${Math.floor(i / 4) + 1}${"ABCD"[i % 4]}`);
-}
-
-/** Seats already sold on this trip (deterministic sample data). */
-export function takenSeats(trip: Trip): string[] {
-  const count = trip.capacity - trip.seatsLeft;
-  return seatLabels(trip.capacity)
-    .map((seat) => ({ seat, key: hash(`${trip.id}-${seat}`) }))
-    .sort((a, b) => a.key - b.key)
-    .slice(0, count)
-    .map((x) => x.seat);
 }
 
 export function applyFilters(trips: Trip[], q: TripQuery): Trip[] {
@@ -195,4 +131,11 @@ export function formatDuration(min: number): string {
 
 export function formatPrice(price: number): string {
   return `$${price.toFixed(2)}`;
+}
+
+export function getPopularRoutes() {
+  return Object.entries(routes).map(([key, cfg]) => {
+    const [from, to] = key.split("-");
+    return { from, to, durationMin: cfg.durationMin, basePrice: cfg.basePrice };
+  });
 }

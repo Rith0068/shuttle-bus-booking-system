@@ -5,14 +5,8 @@ import java.util.List;
 import com.example.back_end.model.Route;
 
 public interface RouteService {
-
-    List<Route> getAllRoutes();
-
+    List<Route> getAllRoute();
     Route getRouteById(Long id);
-
     Route createRoute(Route route);
-
     Route updateRoute(Long id, Route route);
-
-    void deleteRoute(Long id);
 }

@@ -1,3 +1,5 @@
+import { api } from "@/lib/api";
+
 export type UserRole = "ADMIN" | "USER";
 
 export type User = {
@@ -27,59 +29,22 @@ export type UpdateUserInput = {
   role?: UserRole;
 };
 
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8080/api"
-).replace(/\/+$/, "");
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  if (!response.ok) {
-    const message = await response.text().catch(() => "");
-    throw new Error(message || `Request failed with status ${response.status}`);
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  const contentType = response.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) {
-    return (await response.json()) as T;
-  }
-
-  return (await response.text()) as T;
-}
-
 export function getUsers(): Promise<User[]> {
-  return request<User[]>("/users");
+  return api.get<User[]>("/users");
 }
 
 export function getUserById(id: number | string): Promise<User> {
-  return request<User>(`/users/${id}`);
+  return api.get<User>(`/users/${id}`);
 }
 
 export function createUser(input: CreateUserInput): Promise<User> {
-  const body = {
+  return api.post<User>("/users", {
     fullName: input.fullName,
     email: input.email,
     passwordHash: input.password,
     phone: input.phone,
     role: input.role ?? "USER",
     createdAt: new Date().toISOString(),
-  };
-
-  return request<User>("/users", {
-    method: "POST",
-    body: JSON.stringify(body),
   });
 }
 
@@ -92,14 +57,11 @@ export function updateUser(id: number | string, input: UpdateUserInput): Promise
   if (input.phone !== undefined) body.phone = input.phone;
   if (input.role !== undefined) body.role = input.role;
 
-  return request<User>(`/users/${id}`, {
-    method: "PUT",
-    body: JSON.stringify(body),
-  });
+  return api.put<User>(`/users/${id}`, body);
 }
 
 export function deleteUser(id: number | string): Promise<string> {
-  return request<string>(`/users/${id}`, { method: "DELETE" });
+  return api.delete<string>(`/users/${id}`);
 }
 
 export async function loginUser(email: string, password: string): Promise<User | null> {
@@ -133,4 +95,28 @@ export function getCurrentUser(): User | null {
 export function clearCurrentUser() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(CURRENT_USER_KEY);
+}
+
+const GUEST_EMAIL = "guest@swiftride.local";
+
+/**
+ * Returns the signed-in user, or a shared guest account stored in the backend
+ * so checkout can create bookings without a separate login step.
+ */
+export async function ensureBookingUser(): Promise<User> {
+  const current = getCurrentUser();
+  if (current?.id) return current;
+
+  const users = await getUsers();
+  const guest =
+    users.find((user) => user.email?.toLowerCase() === GUEST_EMAIL) ??
+    (await createUser({
+      fullName: "SwiftRide Guest",
+      email: GUEST_EMAIL,
+      password: "swiftride-guest",
+      phone: "0000000000",
+      role: "USER",
+    }));
+  saveCurrentUser(guest);
+  return guest;
 }

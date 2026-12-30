@@ -10,7 +10,7 @@ import com.example.back_end.model.Bus;
 import com.example.back_end.service.BusService;
 
 @RestController
-@RequestMapping("/api/buss")
+@RequestMapping("/api/buses")
 @CrossOrigin(origins = "*")
 public class BusController {
     private final BusService service;
