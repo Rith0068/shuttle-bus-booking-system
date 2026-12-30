@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { availableSeats, routeName, saveAdminData, useAdminData, type Seat, type Trip } from "@/lib/admin-store";
 
-type Entity = "trips" | "seats";
+type Entity = "trips" | "seats";  
 
 const inputClass = "mt-1 w-full rounded-lg border border-[#dbe6da] bg-white px-3 py-2.5 text-sm text-[#172d21] outline-none focus:border-[#348044]";
 

@@ -1,5 +1,5 @@
-import ManageOperations from "@/components/admin/manage-operations";
+import ManageSeats from "@/components/admin/manage-seats";
 
 export default function AdminSeatsPage() {
-  return <ManageOperations entity="seats" />;
+  return <ManageSeats />;
 }

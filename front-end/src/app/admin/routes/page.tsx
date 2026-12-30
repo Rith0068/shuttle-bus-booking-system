@@ -1,5 +1,5 @@
-import ManageFleet from "@/components/admin/manage-fleet";
+import ManageFleet from "@/components/admin/manage-routes";
 
 export default function AdminRoutesPage() {
-  return <ManageFleet entity="routes" />;
+  return <ManageFleet />;
 }

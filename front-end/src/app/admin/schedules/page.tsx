@@ -1,5 +1,5 @@
-import ManageOperations from "@/components/admin/manage-operations";
+import ManageTrips from "@/components/admin/manage-trips";
 
 export default function AdminSchedulesPage() {
-  return <ManageOperations entity="trips" />;
+  return <ManageTrips />;
 }
