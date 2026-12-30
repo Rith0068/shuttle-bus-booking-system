@@ -5,4 +5,8 @@ export {
   parseTripQuery,
   searchTrips,
   todayISO,
+  formatDuration,
+  formatPrice,
+  getPopularRoutes,
+  locations,
 } from "@/lib/trips";
